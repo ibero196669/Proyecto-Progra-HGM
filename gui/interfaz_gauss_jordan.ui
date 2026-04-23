@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GaussJordanWidget</class>
+ <widget class="QWidget" name="GaussJordanWidget">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>860</width><height>640</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Gauss-Jordan</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+    QWidget {
+        background-color: #1e1e2e;
+        color: #cdd6f4;
+        font-family: Segoe UI;
+        font-size: 13px;
+    }
+    QLabel#titulo {
+        font-size: 22px;
+        font-weight: bold;
+        color: #89b4fa;
+    }
+    QLabel#subtitulo {
+        font-size: 13px;
+        color: #a6adc8;
+    }
+    QLabel {
+        color: #cdd6f4;
+    }
+    QLineEdit {
+        background-color: #313244;
+        color: #cdd6f4;
+        border: 1px solid #45475a;
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 14px;
+        min-width: 60px;
+        max-width: 80px;
+    }
+    QLineEdit:focus {
+        border: 1px solid #89b4fa;
+    }
+    QLabel#lbl_variable {
+        color: #89dceb;
+        font-size: 15px;
+        font-weight: bold;
+        font-family: Consolas, monospace;
+    }
+    QLabel#lbl_igual {
+        color: #a6adc8;
+        font-size: 15px;
+        font-family: Consolas, monospace;
+    }
+    QLabel#lbl_suma {
+        color: #a6adc8;
+        font-size: 15px;
+        font-family: Consolas, monospace;
+    }
+    QRadioButton {
+        color: #cdd6f4;
+        font-size: 13px;
+        spacing: 6px;
+    }
+    QRadioButton::indicator {
+        width: 16px;
+        height: 16px;
+    }
+    QRadioButton::indicator:checked {
+        background-color: #89b4fa;
+        border-radius: 8px;
+        border: 2px solid #89b4fa;
+    }
+    QRadioButton::indicator:unchecked {
+        background-color: #313244;
+        border-radius: 8px;
+        border: 2px solid #45475a;
+    }
+    QPushButton#btn_resolver {
+        background-color: #89b4fa;
+        color: #1e1e2e;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 20px;
+        font-weight: bold;
+        font-size: 13px;
+    }
+    QPushButton#btn_resolver:hover {
+        background-color: #b4befe;
+    }
+    QPushButton#btn_limpiar {
+        background-color: #45475a;
+        color: #cdd6f4;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 20px;
+        font-size: 13px;
+    }
+    QPushButton#btn_limpiar:hover {
+        background-color: #585b70;
+    }
+    QTextEdit {
+        background-color: #181825;
+        color: #cdd6f4;
+        border: 1px solid #45475a;
+        border-radius: 6px;
+        padding: 8px;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+    }
+    QLabel#lbl_resultado {
+        background-color: #181825;
+        color: #a6e3a1;
+        border: 1px solid #45475a;
+        border-radius: 6px;
+        padding: 10px;
+        font-size: 15px;
+        font-weight: bold;
+        font-family: Consolas, monospace;
+    }
+    QLabel#lbl_error {
+        color: #f38ba8;
+        font-size: 12px;
+    }
+    QFrame#frame_matriz {
+        background-color: #181825;
+        border: 1px solid #45475a;
+        border-radius: 8px;
+        padding: 10px;
+    }
+   </string>
+  </property>
+
+  <layout class="QVBoxLayout" name="layout_principal">
+   <property name="margin"><number>24</number></property>
+   <property name="spacing"><number>12</number></property>
+
+   <item>
+    <widget class="QLabel" name="titulo">
+     <property name="text"><string>Resolución de Sistemas de Ecuaciones</string></property>
+     <property name="alignment"><set>AlignCenter</set></property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="subtitulo">
+     <property name="text"><string>Método de Gauss-Jordan</string></property>
+     <property name="alignment"><set>AlignCenter</set></property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QFrame" name="separador">
+     <property name="frameShape"><enum>QFrame::HLine</enum></property>
+     <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+     <property name="styleSheet"><string>color: #45475a;</string></property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QHBoxLayout">
+     <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+     <item>
+      <widget class="QLabel">
+       <property name="text"><string>Tamaño del sistema:</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QRadioButton" name="radio_2x2">
+       <property name="text"><string>2 × 2</string></property>
+       <property name="checked"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QRadioButton" name="radio_3x3">
+       <property name="text"><string>3 × 3</string></property>
+      </widget>
+     </item>
+     <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+    </layout>
+   </item>
+
+   <item>
+    <widget class="QFrame" name="frame_matriz">
+     <layout class="QVBoxLayout">
+      <property name="spacing"><number>8</number></property>
+
+      <item>
+       <layout class="QHBoxLayout">
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+        <item><widget class="QLabel"><property name="text"><string>x</string></property><property name="objectName"><string>lbl_variable</string></property><property name="minimumWidth"><number>80</number></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><widget class="QLabel"><property name="text"><string>y</string></property><property name="objectName"><string>lbl_variable</string></property><property name="minimumWidth"><number>80</number></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><widget class="QLabel" name="lbl_enc_z"><property name="text"><string>z</string></property><property name="objectName"><string>lbl_variable</string></property><property name="minimumWidth"><number>80</number></property><property name="alignment"><set>AlignCenter</set></property><property name="visible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLabel"><property name="text"><string>=</string></property><property name="objectName"><string>lbl_igual</string></property><property name="minimumWidth"><number>80</number></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+       </layout>
+      </item>
+
+      <item>
+       <layout class="QHBoxLayout">
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+        <item><widget class="QLineEdit" name="a11"><property name="placeholderText"><string>J₁₁</string></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><widget class="QLineEdit" name="a12"><property name="placeholderText"><string>J₁₂</string></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><widget class="QLineEdit" name="a13"><property name="placeholderText"><string>J₁₃</string></property><property name="alignment"><set>AlignCenter</set></property><property name="visible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLineEdit" name="b1"><property name="placeholderText"><string>b₁</string></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+       </layout>
+      </item>
+
+      <item>
+       <layout class="QHBoxLayout">
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+        <item><widget class="QLineEdit" name="a21"><property name="placeholderText"><string>J₂₁</string></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><widget class="QLineEdit" name="a22"><property name="placeholderText"><string>J₂₂</string></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><widget class="QLineEdit" name="a23"><property name="placeholderText"><string>J₂₃</string></property><property name="alignment"><set>AlignCenter</set></property><property name="visible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLineEdit" name="b2"><property name="placeholderText"><string>b₂</string></property><property name="alignment"><set>AlignCenter</set></property></widget></item>
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+       </layout>
+      </item>
+
+      <item>
+       <layout class="QHBoxLayout">
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+        <item><widget class="QLineEdit" name="a31"><property name="placeholderText"><string>J₃₁</string></property><property name="alignment"><set>AlignCenter</set></property><property name="visible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLineEdit" name="a32"><property name="placeholderText"><string>J₃₂</string></property><property name="alignment"><set>AlignCenter</set></property><property name="visible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLineEdit" name="a33"><property name="placeholderText"><string>J₃₃</string></property><property name="alignment"><set>AlignCenter</set></property><property name="visible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLineEdit" name="b3"><property name="placeholderText"><string>b₃</string></property><property name="alignment"><set>AlignCenter</set></property><property name="visible"><bool>false</bool></property></widget></item>
+        <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+       </layout>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lbl_error">
+     <property name="text"><string></string></property>
+     <property name="alignment"><set>AlignCenter</set></property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QHBoxLayout">
+     <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+     <item>
+      <widget class="QPushButton" name="btn_resolver">
+       <property name="text"><string>⚙  Resolver</string></property>
+       <property name="minimumWidth"><number>140</number></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_limpiar">
+       <property name="text"><string>🗑  Limpiar</string></property>
+       <property name="minimumWidth"><number>100</number></property>
+      </widget>
+     </item>
+     <item><spacer><sizepolicy hsizeType="Expanding" vsizeType="Minimum"/></spacer></item>
+    </layout>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lbl_resultado">
+     <property name="text"><string>El resultado aparecerá aquí...</string></property>
+     <property name="alignment"><set>AlignCenter</set></property>
+     <property name="minimumHeight"><number>44</number></property>
+    </widget>
+   </item>
+
+   <item>
+    <spacer>
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+    </spacer>
+   </item>
+
+  </layout>
+ </widget>
+</ui>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MenuPrincipal</class>
+ <widget class="QMainWindow" name="MenuPrincipal">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Proyecto Programación — HGM</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+    QMainWindow {
+        background-color: #1e1e2e;
+    }
+    QWidget#central_widget {
+        background-color: #1e1e2e;
+    }
+    QWidget#sidebar {
+        background-color: #181825;
+        border-right: 1px solid #313244;
+    }
+    QLabel#lbl_titulo_app {
+        color: #cdd6f4;
+        font-family: Segoe UI;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 10px 0px 4px 0px;
+    }
+    QLabel#lbl_subtitulo_app {
+        color: #6c7086;
+        font-family: Segoe UI;
+        font-size: 11px;
+        padding-bottom: 8px;
+    }
+    QFrame#separador_sidebar {
+        color: #313244;
+    }
+    QLabel#lbl_seccion {
+        color: #6c7086;
+        font-family: Segoe UI;
+        font-size: 10px;
+        letter-spacing: 1px;
+        padding: 12px 0px 4px 0px;
+    }
+    QPushButton.nav_btn {
+        background-color: transparent;
+        color: #a6adc8;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        text-align: left;
+        font-family: Segoe UI;
+        font-size: 13px;
+    }
+    QPushButton.nav_btn:hover {
+        background-color: #313244;
+        color: #cdd6f4;
+    }
+    QPushButton#btn_balanceo.nav_btn_active,
+    QPushButton#btn_gauss.nav_btn_active,
+    QPushButton#btn_interpolacion.nav_btn_active {
+        background-color: #313244;
+        color: #cdd6f4;
+        border-left: 3px solid #cba6f7;
+    }
+    QPushButton#btn_balanceo {
+        background-color: transparent;
+        color: #a6adc8;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        text-align: left;
+        font-family: Segoe UI;
+        font-size: 13px;
+    }
+    QPushButton#btn_balanceo:hover {
+        background-color: #313244;
+        color: #cdd6f4;
+    }
+    QPushButton#btn_gauss {
+        background-color: transparent;
+        color: #a6adc8;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        text-align: left;
+        font-family: Segoe UI;
+        font-size: 13px;
+    }
+    QPushButton#btn_gauss:hover {
+        background-color: #313244;
+        color: #cdd6f4;
+    }
+    QPushButton#btn_interpolacion {
+        background-color: transparent;
+        color: #a6adc8;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        text-align: left;
+        font-family: Segoe UI;
+        font-size: 13px;
+    }
+    QPushButton#btn_interpolacion:hover {
+        background-color: #313244;
+        color: #cdd6f4;
+    }
+    QStackedWidget {
+        background-color: #1e1e2e;
+    }
+   </string>
+  </property>
+
+  <widget class="QWidget" name="central_widget">
+   <layout class="QHBoxLayout" name="layout_raiz">
+    <property name="margin"><number>0</number></property>
+    <property name="spacing"><number>0</number></property>
+
+    <item>
+     <widget class="QWidget" name="sidebar">
+      <property name="minimumWidth"><number>220</number></property>
+      <property name="maximumWidth"><number>220</number></property>
+
+      <layout class="QVBoxLayout" name="layout_sidebar">
+       <property name="margin"><number>14</number></property>
+       <property name="spacing"><number>4</number></property>
+
+       <item>
+        <widget class="QLabel" name="lbl_titulo_app">
+         <property name="text"><string>⚗  Proyecto HGM</string></property>
+         <property name="alignment"><set>AlignCenter</set></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QFrame" name="separador_sidebar">
+         <property name="frameShape"><enum>QFrame::HLine</enum></property>
+         <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QLabel" name="lbl_seccion">
+         <property name="text"><string>PROGRAMAS</string></property>
+         <property name="alignment"><set>AlignCenter</set></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btn_determinante">
+         <property name="text"><string>🔢   Determinante</string></property>
+         <property name="minimumHeight"><number>42</number></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btn_gauss">
+         <property name="text"><string>⚙   Gauss-Jordan</string></property>
+         <property name="minimumHeight"><number>42</number></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btn_interpolacion">
+         <property name="text"><string>📈   Diferencias Divididas</string></property>
+         <property name="minimumHeight"><number>42</number></property>
+        </widget>
+       </item>
+
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btn_cerrar">
+         <property name="text"><string>✕   Cerrar</string></property>
+         <property name="minimumHeight"><number>42</number></property>
+         <property name="styleSheet"><string>
+          QPushButton {
+              background-color: transparent;
+              color: #f38ba8;
+              border: none;
+              border-radius: 8px;
+              padding: 10px 14px;
+              text-align: left;
+              font-family: Segoe UI;
+              font-size: 13px;
+          }
+          QPushButton:hover {
+              background-color: #3b2030;
+              color: #f38ba8;
+          }
+         </string></property>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <item>
+     <widget class="QStackedWidget" name="stacked_widget">
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+</ui>
